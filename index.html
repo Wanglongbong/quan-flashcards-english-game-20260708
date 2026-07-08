@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flashcards English</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-bar" aria-label="Tải bộ flashcards">
+        <div>
+          <p class="eyebrow">English Flashcards</p>
+          <h1>English Flashcards Game</h1>
+        </div>
+
+        <div class="top-actions">
+          <button id="musicButton" class="music-button" type="button">Bật nhạc</button>
+          <label class="upload-box">
+            <span>Tải file flashcards</span>
+            <input id="fileInput" type="file" />
+          </label>
+        </div>
+      </section>
+
+      <section class="study-area" aria-live="polite">
+        <div class="mode-strip" role="group" aria-label="Chọn chế độ học">
+          <button class="mode-button is-active" type="button" data-mode="meaning">
+            Đoán nghĩa
+          </button>
+          <button class="mode-button" type="button" data-mode="speak">
+            Nghe đọc tiếng Anh
+          </button>
+          <button class="mode-button" type="button" data-mode="listen">
+            Nghe trước
+          </button>
+        </div>
+
+        <div class="score-board" aria-label="Điểm học">
+          <span>Đúng: <strong id="correctCount">0</strong></span>
+          <span>Sai: <strong id="wrongCount">0</strong></span>
+          <span>Điểm: <strong id="scoreCount">0</strong></span>
+          <span>Combo: <strong id="comboCount">0</strong></span>
+          <span>Level: <strong id="levelText">1</strong></span>
+        </div>
+
+        <div class="progress-panel" aria-label="Tiến độ học">
+          <div class="progress-meta">
+            <span id="progressText">1 / 1 thẻ</span>
+            <span id="accuracyText">Chưa chấm điểm</span>
+          </div>
+          <div class="progress-track">
+            <span id="progressFill" class="progress-fill"></span>
+          </div>
+        </div>
+
+        <div class="tool-row" aria-label="Công cụ học">
+          <button id="resetButton" class="tool-button" type="button">Reset điểm</button>
+          <button id="shuffleButton" class="tool-button" type="button">Xáo trộn</button>
+          <button id="replayButton" class="tool-button" type="button">Nghe lại</button>
+          <button id="revealButton" class="tool-button primary-tool" type="button">Hiện đáp án</button>
+          <button id="autoButton" class="tool-button" type="button">Tự chạy 5s</button>
+          <button id="allCardsButton" class="tool-button" type="button">Tất cả thẻ</button>
+        </div>
+
+        <button id="cardButton" class="flashcard" type="button">
+          <span id="cardCounter" class="counter">1 / 1</span>
+          <span id="cardText" class="card-text">Nhấn vào thẻ</span>
+        </button>
+
+        <div id="feedbackBurst" class="feedback-burst" aria-hidden="true"></div>
+
+        <div id="meaningBox" class="meaning-box">
+          <p id="meaningText">Tải file hoặc dùng bộ mẫu để bắt đầu.</p>
+        </div>
+
+        <form id="answerForm" class="answer-form" aria-label="Nhập đáp án">
+          <input
+            id="answerInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Nhập đáp án rồi bấm Check"
+          />
+          <button class="tool-button primary-tool" type="submit">Check</button>
+        </form>
+
+        <div class="answer-actions" aria-label="Chấm kết quả">
+          <button id="correctButton" class="answer-button correct" type="button" disabled>
+            Tick đúng
+          </button>
+          <button id="wrongButton" class="answer-button wrong" type="button" disabled>
+            Tick sai
+          </button>
+        </div>
+
+        <p id="statusText" class="status-text">
+          File mẫu đang được dùng. Hỗ trợ CSV, TXT, Markdown, JSON và PDF.
+        </p>
+
+        <div class="auto-status" id="autoStatus">Tự chạy đang tắt.</div>
+
+        <details class="settings-panel">
+          <summary>Cài đặt âm lượng</summary>
+          <label>
+            Nhạc nền
+            <input id="musicVolume" type="range" min="0" max="100" value="28" />
+          </label>
+          <label>
+            Sound đúng/sai
+            <input id="effectVolume" type="range" min="0" max="100" value="100" />
+          </label>
+        </details>
+
+        <details class="wrong-panel">
+          <summary>Thẻ sai cần luyện lại</summary>
+          <button id="practiceWrongButton" class="tool-button primary-tool" type="button" disabled>
+            Luyện thẻ sai
+          </button>
+          <ol id="wrongList" class="preview-list"></ol>
+        </details>
+
+        <details class="preview-panel">
+          <summary>Xem trước bộ thẻ</summary>
+          <ol id="previewList" class="preview-list"></ol>
+        </details>
+      </section>
+    </main>
+
+    <button id="nextZone" class="next-zone" type="button" aria-label="Chuyển flashcard tiếp theo">
+      <span>Click phía dưới màn hình để sang thẻ tiếp theo</span>
+      <strong>Next</strong>
+    </button>
+
+    <script src="vendor/pdf.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
